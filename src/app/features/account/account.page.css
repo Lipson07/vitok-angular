@@ -1,0 +1,52 @@
+:host {
+  display: block;
+}
+
+.account-page {
+  display: grid;
+  justify-items: center;
+  padding-block: clamp(1.5rem, 8vh, 6rem);
+}
+
+.account-panel {
+  width: min(100%, 31rem);
+  padding: clamp(1.25rem, 5vw, 2rem);
+  overflow-wrap: anywhere;
+}
+
+.account-panel h1,
+.account-panel p {
+  margin: 0;
+}
+
+.account-panel h1 {
+  margin-block-end: 0.4rem;
+}
+
+.account-links {
+  gap: 0.65rem;
+}
+
+.account-links a:not(.button) {
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}
+
+.password-row {
+  display: flex;
+  gap: 0.5rem;
+  align-items: stretch;
+}
+
+.password-row input {
+  flex: 1;
+  min-width: 0;
+}
+
+.reveal-password {
+  flex: none;
+}
+
+.account-error {
+  color: var(--danger, #e06e76);
+}

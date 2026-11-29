@@ -1,0 +1,87 @@
+<section class="account-page">
+  <div class="panel account-panel stack">
+    @if (api.demo) {
+      <header class="section-heading">
+        <h1>Публичная демоверсия</h1>
+        <p class="muted">Здесь медиатека и плейлисты доступны без аккаунта. Подборки сохраняются в этом браузере.</p>
+      </header>
+      <div class="row account-links">
+        <a class="button primary" routerLink="/playlists">Моя коллекция</a>
+        <a class="button" [routerLink]="returnUrl()">Назад</a>
+      </div>
+    } @else if (!api.ready()) {
+      <p role="status">Загружаем аккаунт…</p>
+    } @else if (api.user(); as user) {
+      <header class="section-heading">
+        <h1>Ваш аккаунт</h1>
+        <p class="muted">{{ user.email }}</p>
+      </header>
+      <div class="row account-links">
+        <a class="button primary" routerLink="/playlists">Моя коллекция</a>
+        <button class="button" type="button" (click)="signOut()" [disabled]="busy()">
+          {{ busy() ? 'Выходим…' : 'Выйти' }}
+        </button>
+      </div>
+      @if (failure()) {
+        <p class="account-error" role="alert">{{ failure() }}</p>
+      }
+    } @else {
+      <header class="section-heading">
+        <h1>{{ registration() ? 'Создать аккаунт' : 'Войти в Виток' }}</h1>
+        <p class="muted">
+          {{ registration() ? 'Сохраняйте музыку и видео в своей коллекции.' : 'Войдите, чтобы открыть сохранённые плейлисты.' }}
+        </p>
+      </header>
+      <form class="stack" [formGroup]="form" (ngSubmit)="submit(emailInput, passwordInput)" novalidate>
+        <div class="field">
+          <label for="auth-email">Email</label>
+          <input #emailInput id="auth-email" type="email" inputmode="email" autocomplete="email"
+            formControlName="email" maxlength="254" required
+            [attr.aria-invalid]="submitted() && form.controls.email.invalid || null"
+            [attr.aria-describedby]="submitted() && form.controls.email.invalid ? 'email-error' : null">
+          @if (submitted() && form.controls.email.invalid) {
+            <p class="account-error" id="email-error">Введите email в формате name@example.ru.</p>
+          }
+        </div>
+        <div class="field">
+          <label for="auth-password">Пароль</label>
+          <div class="password-row">
+            <input #passwordInput id="auth-password" [type]="showPassword() ? 'text' : 'password'"
+              [autocomplete]="registration() ? 'new-password' : 'current-password'" formControlName="password"
+              minlength="8" maxlength="128" required
+              [attr.aria-invalid]="submitted() && form.controls.password.invalid || null"
+              [attr.aria-describedby]="submitted() && form.controls.password.invalid ? 'password-error' : registration() ? 'password-hint' : null">
+            <button class="button reveal-password" type="button" [attr.aria-pressed]="showPassword()"
+              (click)="showPassword.set(!showPassword())">
+              {{ showPassword() ? 'Скрыть' : 'Показать' }}
+            </button>
+          </div>
+          @if (submitted() && form.controls.password.invalid) {
+            <p class="account-error" id="password-error">Пароль должен содержать от 8 до 128 символов.</p>
+          } @else if (registration()) {
+            <p class="muted" id="password-hint">От 8 до 128 символов.</p>
+          }
+        </div>
+        @if (failure()) {
+          <p class="account-error" role="alert">{{ failure() }}</p>
+        }
+        <button class="button primary" type="submit" [disabled]="busy()">
+          @if (busy()) {
+            {{ registration() ? 'Создаём аккаунт…' : 'Входим…' }}
+          } @else {
+            {{ registration() ? 'Создать аккаунт' : 'Войти в аккаунт' }}
+          }
+        </button>
+      </form>
+      <div class="stack account-links">
+        <p>
+          {{ registration() ? 'Уже есть аккаунт?' : 'Первый раз в Витке?' }}
+          <a [routerLink]="registration() ? '/login' : '/register'" [queryParams]="{ return: returnPath() }">
+            {{ registration() ? 'Войти' : 'Создать аккаунт' }}
+          </a>
+        </p>
+        <a [routerLink]="returnUrl()">Продолжить без входа</a>
+      </div>
+    }
+  </div>
+</section>

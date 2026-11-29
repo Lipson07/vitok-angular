@@ -1,0 +1,185 @@
+<audio #audio preload="metadata" hidden></audio>
+
+<section
+  #stage
+  id="video-stage"
+  class="video-stage"
+  aria-labelledby="video-title"
+  [hidden]="player.videoMode() === 'closed'"
+  [class.theater]="player.videoMode() === 'theater'"
+  [class.mini]="player.videoMode() === 'mini'"
+  [class.queue-visible]="queueOpen()"
+  [class.positioned]="videoPosition() !== null"
+  [style.--video-x]="videoPosition() ? videoPosition()!.x + 'px' : null"
+  [style.--video-y]="videoPosition() ? videoPosition()!.y + 'px' : null"
+>
+  <header class="video-header">
+    <h2 id="video-title">{{ player.current()?.title ?? 'Видео' }}</h2>
+    <div class="video-actions">
+      <button
+        type="button"
+        class="icon drag-handle"
+        aria-label="Переместить мини-плеер стрелками или мышью"
+        title="Переместить мини-плеер"
+        (pointerdown)="startDrag($event)"
+        (pointermove)="dragTo($event)"
+        (pointerup)="stopDrag($event)"
+        (pointercancel)="stopDrag($event)"
+        (lostpointercapture)="stopDrag($event)"
+        (keydown)="moveWithKey($event)"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v18M3 12h18M9 6l3-3 3 3M9 18l3 3 3-3M6 9l-3 3 3 3M18 9l3 3-3 3"/></svg>
+      </button>
+      <button
+        #modeToggle
+        type="button"
+        class="icon"
+        [attr.aria-label]="player.videoMode() === 'mini' ? 'Развернуть видео' : 'Свернуть видео'"
+        [title]="player.videoMode() === 'mini' ? 'Развернуть видео' : 'Свернуть видео'"
+        (click)="toggleVideoMode()"
+      >
+        @if (player.videoMode() === 'mini') {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="5" width="14" height="14" rx="2"/></svg>
+        } @else {
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 16h14"/></svg>
+        }
+      </button>
+      <button type="button" class="icon" aria-label="Закрыть видео" title="Закрыть видео" (click)="closeVideo()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+      </button>
+    </div>
+  </header>
+  <video #video preload="metadata" playsinline controls [attr.aria-label]="player.current()?.title ?? 'Видео'"></video>
+  @if (fullscreenSupported || pictureInPictureSupported) {
+    <footer class="video-footer">
+      @if (pictureInPictureSupported) {
+        <button type="button" class="video-feature" (click)="pictureInPicture()">Картинка в картинке</button>
+      }
+      @if (fullscreenSupported) {
+        <button type="button" class="video-feature" (click)="fullscreen()">Полноэкранный режим</button>
+      }
+    </footer>
+  }
+</section>
+
+<section
+  id="playback-queue"
+  class="queue"
+  aria-labelledby="queue-heading"
+  [hidden]="!queueOpen()"
+>
+  <header class="queue-header">
+    <h2 id="queue-heading">Очередь <span>{{ player.queue().length }}</span></h2>
+    <button #queueClose type="button" class="icon" aria-label="Закрыть очередь" (click)="closeQueue()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+    </button>
+  </header>
+  @if (player.queue().length) {
+    <ol class="queue-items">
+      @for (item of player.queue(); track item.id; let index = $index; let last = $last) {
+        <li class="queue-item" [class.active]="player.index() === index">
+          <button type="button" class="queue-track" [attr.aria-current]="player.index() === index ? 'true' : null" (click)="player.select(index)">
+            <img class="queue-art" [src]="item.cover" alt="">
+            <span class="track-text"><strong>{{ item.title }}</strong><small>{{ item.artist }}</small></span>
+          </button>
+          <div class="queue-actions">
+            <button type="button" class="icon" [disabled]="index === 0" [attr.aria-label]="'Передвинуть выше: ' + item.title" (click)="player.move(index, -1)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 15 6-6 6 6"/></svg>
+            </button>
+            <button type="button" class="icon" [disabled]="last" [attr.aria-label]="'Передвинуть ниже: ' + item.title" (click)="player.move(index, 1)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <button type="button" class="icon" [attr.aria-label]="'Убрать из очереди: ' + item.title" (click)="player.remove(index)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18"/></svg>
+            </button>
+          </div>
+        </li>
+      }
+    </ol>
+    <button type="button" class="button queue-clear" (click)="player.clear()">Очистить очередь</button>
+  } @else {
+    <p class="empty">Выберите запись в медиатеке, чтобы начать воспроизведение.</p>
+  }
+</section>
+
+<section #dock class="dock" aria-label="Медиаплеер">
+  @if (player.message(); as message) {
+    <div class="playback-message" role="status">
+      <span>{{ message }}</span>
+      @if (player.failed()) {
+        <button type="button" class="video-feature" (click)="player.retry()">Повторить загрузку</button>
+      }
+    </div>
+  }
+  <div class="now">
+    <img class="cover" [src]="player.current()?.cover || 'art/mark.svg'" alt="">
+    <div class="track-text">
+      <strong>{{ player.current()?.title || 'Сейчас ничего не играет' }}</strong>
+      <small>{{ player.current()?.artist || 'Выберите запись' }}</small>
+    </div>
+  </div>
+
+  <div class="transport" role="group" aria-label="Управление воспроизведением">
+    <button type="button" class="icon" [disabled]="!player.current()" aria-label="Предыдущая запись" title="Предыдущая запись" (click)="player.previous()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5v14m12-14L8 12l10 7z"/></svg>
+    </button>
+    <button
+      type="button"
+      class="icon play"
+      [disabled]="!player.current()"
+      [attr.aria-label]="player.playing() ? 'Пауза' : 'Воспроизвести'"
+      [title]="player.playing() ? 'Пауза' : 'Воспроизвести'"
+      (click)="player.toggle()"
+    >
+      @if (player.playing()) {
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5v14m6-14v14"/></svg>
+      } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path class="filled" d="M8 5v14l11-7z"/></svg>
+      }
+    </button>
+    <button type="button" class="icon" [disabled]="player.index() >= player.queue().length - 1" aria-label="Следующая запись" title="Следующая запись" (click)="player.next()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5v14M6 5l10 7-10 7z"/></svg>
+    </button>
+  </div>
+
+  <div class="timeline">
+    <span aria-hidden="true">{{ formatTime(player.position()) }}</span>
+    <input
+      type="range"
+      min="0"
+      [max]="player.duration() || 1"
+      step="0.01"
+      [value]="player.position()"
+      [disabled]="!player.duration()"
+      aria-label="Позиция воспроизведения"
+      [attr.aria-valuetext]="formatTime(player.position()) + ' из ' + formatTime(player.duration())"
+      (input)="player.seek($any($event.target).valueAsNumber)"
+    >
+    <span aria-hidden="true">{{ formatTime(player.duration()) }}</span>
+  </div>
+
+  <div class="extras">
+    @if (player.current()?.kind === 'video') {
+      <button #videoOpen type="button" class="icon" aria-label="Открыть видео" title="Открыть видео" aria-controls="video-stage" [attr.aria-expanded]="player.videoMode() !== 'closed'" (click)="openVideo()">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="13" rx="2"/><path d="M8 21h8m-6-12v5l5-2.5z"/></svg>
+      </button>
+    }
+    <button
+      type="button"
+      class="icon mute"
+      [attr.aria-label]="player.muted() || !player.volume() ? 'Включить звук' : 'Выключить звук'"
+      [title]="player.muted() || !player.volume() ? 'Включить звук' : 'Выключить звук'"
+      (click)="player.toggleMute()"
+    >
+      @if (player.muted() || !player.volume()) {
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6l-5 4zM16 9l5 6m0-6-5 6"/></svg>
+      } @else {
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 10v4h4l5 4V6l-5 4zM16 9a4 4 0 0 1 0 6m2-9a8 8 0 0 1 0 12"/></svg>
+      }
+    </button>
+    <input class="volume" type="range" min="0" max="1" step="0.01" [value]="player.muted() ? 0 : player.volume()" aria-label="Громкость" (input)="player.setVolume($any($event.target).valueAsNumber)">
+    <button #queueToggle type="button" class="icon" aria-label="Очередь воспроизведения" title="Очередь воспроизведения" aria-controls="playback-queue" [attr.aria-expanded]="queueOpen()" (click)="toggleQueue()">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 11h16M4 16h8m4-1v6l5-3z"/></svg>
+    </button>
+  </div>
+</section>

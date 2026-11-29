@@ -25,9 +25,7 @@
                       "type": "boolean"
                     }
                   },
-                  "required": [
-                    "ok"
-                  ]
+                  "required": ["ok"]
                 }
               }
             }
@@ -57,9 +55,7 @@
                       ]
                     }
                   },
-                  "required": [
-                    "user"
-                  ]
+                  "required": ["user"]
                 }
               }
             }
@@ -94,12 +90,7 @@
                       "type": "integer"
                     }
                   },
-                  "required": [
-                    "items",
-                    "page",
-                    "total",
-                    "pageSize"
-                  ]
+                  "required": ["items", "page", "total", "pageSize"]
                 }
               }
             }
@@ -130,11 +121,7 @@
             "required": false,
             "schema": {
               "type": "string",
-              "enum": [
-                "all",
-                "audio",
-                "video"
-              ]
+              "enum": ["all", "audio", "video"]
             }
           },
           {
@@ -143,7 +130,28 @@
             "required": false,
             "schema": {
               "type": "integer",
-              "minimum": 1
+              "minimum": 1,
+              "maximum": 1000,
+              "default": 1
+            }
+          },
+          {
+            "name": "pageSize",
+            "in": "query",
+            "schema": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 50,
+              "default": 2
+            }
+          },
+          {
+            "name": "sort",
+            "in": "query",
+            "schema": {
+              "type": "string",
+              "enum": ["library", "title", "duration"],
+              "default": "library"
             }
           }
         ]
@@ -164,9 +172,7 @@
                       "$ref": "#/components/schemas/User"
                     }
                   },
-                  "required": [
-                    "user"
-                  ]
+                  "required": ["user"]
                 }
               }
             }
@@ -249,10 +255,7 @@
                     "maxLength": 128
                   }
                 },
-                "required": [
-                  "email",
-                  "password"
-                ]
+                "required": ["email", "password"]
               }
             }
           }
@@ -274,9 +277,7 @@
                       "$ref": "#/components/schemas/User"
                     }
                   },
-                  "required": [
-                    "user"
-                  ]
+                  "required": ["user"]
                 }
               }
             }
@@ -359,10 +360,7 @@
                     "maxLength": 128
                   }
                 },
-                "required": [
-                  "email",
-                  "password"
-                ]
+                "required": ["email", "password"]
               }
             }
           }
@@ -445,17 +443,11 @@
                             "type": "integer"
                           }
                         },
-                        "required": [
-                          "id",
-                          "name",
-                          "count"
-                        ]
+                        "required": ["id", "name", "count"]
                       }
                     }
                   },
-                  "required": [
-                    "items"
-                  ]
+                  "required": ["items"]
                 }
               }
             }
@@ -557,9 +549,7 @@
                     "type": "string"
                   }
                 },
-                "required": [
-                  "name"
-                ]
+                "required": ["name"]
               }
             }
           }
@@ -670,6 +660,16 @@
               }
             }
           },
+          "409": {
+            "description": "Версия плейлиста изменилась во время редактирования.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Error"
+                }
+              }
+            }
+          },
           "413": {
             "description": "Запрос слишком велик",
             "content": {
@@ -711,12 +711,14 @@
                     "items": {
                       "type": "integer"
                     }
+                  },
+                  "revision": {
+                    "type": "string",
+                    "pattern": "^[a-f0-9]{64}$",
+                    "description": "Версия названия и порядка записей. Передайте из ответа GET, чтобы предотвратить перезапись чужого изменения."
                   }
                 },
-                "required": [
-                  "name",
-                  "mediaIds"
-                ]
+                "required": ["name", "mediaIds"]
               }
             }
           }
@@ -786,10 +788,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "id",
-          "email"
-        ]
+        "required": ["id", "email"]
       },
       "Media": {
         "type": "object",
@@ -808,15 +807,14 @@
           },
           "url": {
             "type": "string"
+          },
+          "durationSeconds": {
+            "type": ["number", "null"],
+            "exclusiveMinimum": 0,
+            "description": "Длительность в секундах, если известна"
           }
         },
-        "required": [
-          "id",
-          "title",
-          "artist",
-          "kind",
-          "url"
-        ]
+        "required": ["id", "title", "artist", "kind", "url", "durationSeconds"]
       },
       "Playlist": {
         "type": "object",
@@ -832,13 +830,14 @@
             "items": {
               "$ref": "#/components/schemas/Media"
             }
+          },
+          "revision": {
+            "type": "string",
+            "pattern": "^[a-f0-9]{64}$",
+            "description": "Версия названия и порядка записей. Передайте из ответа GET, чтобы предотвратить перезапись чужого изменения."
           }
         },
-        "required": [
-          "id",
-          "name",
-          "tracks"
-        ]
+        "required": ["id", "name", "tracks", "revision"]
       },
       "Error": {
         "type": "object",
@@ -847,9 +846,7 @@
             "type": "string"
           }
         },
-        "required": [
-          "error"
-        ]
+        "required": ["error"]
       }
     }
   }

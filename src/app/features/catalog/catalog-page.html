@@ -1,0 +1,91 @@
+@if (section === 'all') {
+  <section class="catalog-hero" aria-labelledby="page-title">
+    <div class="hero-content">
+      <p class="hero-label">Музыка и видео</p>
+      <h1 id="page-title">Медиатека</h1>
+      <p>Откройте любимый трек, включите видео или соберите свой плейлист.</p>
+      <a routerLink="/playlists" class="button primary">Моя коллекция</a>
+    </div>
+    <img class="hero-art" src="art/wave.svg" alt="" />
+  </section>
+} @else {
+  <header class="section-heading catalog-heading"><h1>{{ title }}</h1></header>
+}
+
+<section class="catalog" aria-label="Каталог записей" [attr.aria-busy]="pending()">
+  <div class="catalog-top">
+    @if (section === 'all') { <h2>Все записи</h2> }
+    <form class="catalog-search" role="search" (submit)="search($event, searchInput.value)">
+      <label class="sr-only" for="catalog-search">Поиск по медиатеке</label>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="5.5"/><path d="m15 15 4 4"/></svg>
+      <input #searchInput id="catalog-search" type="search" maxlength="100" autocomplete="off" placeholder="Поиск по медиатеке" [value]="q()" />
+      <button class="button" type="submit">Найти</button>
+    </form>
+  </div>
+
+  <div class="catalog-controls">
+    @if (section === 'all') {
+      <div class="segmented" role="group" aria-label="Тип записи">
+        <button type="button" [attr.aria-pressed]="kind() === 'all'" (click)="filter('all')">Все</button>
+        <button type="button" [attr.aria-pressed]="kind() === 'audio'" (click)="filter('audio')">Аудио</button>
+        <button type="button" [attr.aria-pressed]="kind() === 'video'" (click)="filter('video')">Видео</button>
+      </div>
+    }
+    <div class="catalog-options">
+      <label class="sr-only" for="catalog-sort">Порядок записей</label>
+      <select #sortInput id="catalog-sort" [value]="sort()" (change)="changeSort(sortInput.value)">
+        <option value="library">Порядок медиатеки</option>
+        <option value="title">По названию</option>
+        <option value="duration">Сначала короткие</option>
+      </select>
+      <div class="segmented" role="group" aria-label="Вид каталога">
+        <button type="button" aria-label="Обложки" title="Обложки" [attr.aria-pressed]="view() === 'grid'" (click)="changeView('grid')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>
+        </button>
+        <button type="button" aria-label="Список" title="Список" [attr.aria-pressed]="view() === 'list'" (click)="changeView('list')">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11M4 6h1M4 12h1M4 18h1"/></svg>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <p class="sr-only" aria-live="polite">{{ queueMessage() }}</p>
+  @if (pending()) {
+    <p class="panel feedback" role="status">Загрузка каталога…</p>
+  } @else if (error()) {
+    <div class="panel feedback stack"><p role="alert">{{ error() }}</p><button class="button" type="button" (click)="load()">Повторить</button></div>
+  } @else if (!items().length) {
+    <div class="panel feedback stack"><h3>Ничего не найдено</h3><button class="button" type="button" (click)="reset()">Сбросить фильтры</button></div>
+  } @else {
+    <div class="recordings" [class.record-list]="view() === 'list'">
+      @for (item of items(); track item.id; let index = $index) {
+        <article class="record">
+          <button type="button" class="record-cover" [attr.aria-label]="'Воспроизвести ' + item.title" (click)="play(index)">
+            <img [src]="item.cover" alt="" />
+            <span class="play-overlay" aria-hidden="true">▶</span>
+          </button>
+          <div class="record-info">
+            <p class="record-type">{{ item.kind === 'audio' ? 'Аудио' : 'Видео' }}<span>{{ formatTime(item.durationSeconds) }}</span></p>
+            <h3><button class="record-title" type="button" (click)="play(index)">{{ item.title }}</button></h3>
+            <p class="record-artist">{{ item.artist }}</p>
+          </div>
+          <div class="record-actions">
+            <button type="button" class="button icon-button" [attr.aria-label]="'Добавить в очередь: ' + item.title" title="Добавить в очередь" (click)="enqueue(item)">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h13M3 12h8M3 18h8m7-7v8m-4-4h8"/></svg>
+            </button>
+            <a class="button icon-button" routerLink="/playlists" [queryParams]="{ add: item.id }" [attr.aria-label]="'Добавить в плейлист: ' + item.title" title="Добавить в плейлист">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+            </a>
+          </div>
+        </article>
+      }
+    </div>
+    @if (lastPage() > 1) {
+      <nav class="pagination" aria-label="Страницы каталога">
+        <button class="button" type="button" [disabled]="page() <= 1" (click)="changePage(page() - 1)">Назад</button>
+        <span>{{ page() }} из {{ lastPage() }}</span>
+        <button class="button" type="button" [disabled]="page() >= lastPage()" (click)="changePage(page() + 1)">Далее</button>
+      </nav>
+    }
+  }
+</section>

@@ -1,1 +1,30 @@
-{"name":"vitok","version":"2.0.0","private":true,"type":"module","engines":{"node":">=24"},"scripts":{"start":"node server.mjs","test":"node --test"}}
+{
+  "name": "vitok-angular",
+  "version": "3.0.0",
+  "private": true,
+  "type": "module",
+  "engines": { "node": ">=24" },
+  "scripts": {
+    "start": "node server/index.mjs",
+    "dev": "ng serve --proxy-config proxy.conf.json",
+    "build": "ng build",
+    "build:pages": "node scripts/export-catalog.mjs && ng build --configuration pages --base-href /vitok-angular/",
+    "test": "node --test server/test/*.test.mjs"
+  },
+  "dependencies": {
+    "@angular/common": "~21.2.0",
+    "@angular/core": "~21.2.0",
+    "@angular/forms": "~21.2.0",
+    "@angular/platform-browser": "~21.2.0",
+    "@angular/router": "~21.2.0",
+    "rxjs": "^7.8.2",
+    "tslib": "^2.8.1"
+  },
+  "devDependencies": {
+    "@angular/build": "~21.2.0",
+    "@angular/cli": "~21.2.0",
+    "@angular/compiler": "~21.2.0",
+    "@angular/compiler-cli": "~21.2.0",
+    "typescript": "~5.9.3"
+  }
+}

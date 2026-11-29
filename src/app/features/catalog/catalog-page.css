@@ -1,0 +1,61 @@
+.catalog-hero {
+  isolation: isolate;
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  align-items: center;
+  min-height: 16.5rem;
+  padding: clamp(1rem, 4vw, 2.6rem);
+  border: 1px solid #3d513d;
+  border-radius: 1.1rem;
+  background: linear-gradient(105deg, #1d2c20 8%, #263b27 66%, #1c2c22);
+}
+.hero-content { max-width: 31rem; position: relative; z-index: 1; }
+.hero-content h1 { font-size: clamp(2.4rem, 6vw, 4.65rem); }
+.hero-content p:not(.hero-label) { color: #d3e2d0; line-height: 1.5; margin: .75rem 0 1.2rem; }
+.hero-label { font-size: .92rem; color: var(--accent); font-weight: 650; margin-bottom: .55rem; }
+.hero-art { position: absolute; width: min(56%, 33rem); right: -1rem; top: 50%; transform: translateY(-45%) rotate(-12deg); opacity: .82; mask-image: radial-gradient(ellipse, black 20%, transparent 70%); z-index: 0; }
+.catalog-heading { padding-top: .65rem; }
+.catalog { display: grid; gap: .85rem; margin-top: 1.65rem; }
+.catalog-top, .catalog-controls, .catalog-options { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
+.catalog-top, .catalog-controls { justify-content: space-between; }
+.catalog-controls { min-height: 2.75rem; }
+.catalog-search { display: flex; align-items: center; gap: .4rem; position: relative; width: min(100%, 23rem); }
+.catalog-search > svg { position: absolute; left: .7rem; width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
+.catalog-search input[type='search'] { width: 100%; padding-inline-start: 2.2rem; }
+.catalog-search input::placeholder { color: var(--muted); }
+.segmented { display: inline-flex; gap: .18rem; padding: .2rem; border: 1px solid var(--line); border-radius: .65rem; background: var(--surface); }
+.segmented button { min-width: 2.4rem; min-height: 2.2rem; padding: .3rem .6rem; border: 0; border-radius: .45rem; background: transparent; color: var(--muted); font-size: .88rem; font-weight: 650; }
+.segmented button[aria-pressed='true'] { background: #2b3c2b; color: var(--accent); }
+.segmented button:hover { color: var(--text); }
+.segmented svg, .record-actions svg { display: block; width: 1.1rem; height: 1.1rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.recordings { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.record { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: .65rem; padding: .65rem; border: 1px solid var(--line); border-radius: .9rem; background: var(--surface); }
+.record-cover { position: relative; grid-column: 1 / -1; width: 100%; overflow: hidden; aspect-ratio: 2 / 1; border-radius: .53rem; border: 0; padding: 0; background: var(--panel); }
+.record-cover img { width: 100%; height: 100%; object-fit: cover; }
+.play-overlay { position: absolute; right: .6rem; bottom: .6rem; display: grid; place-items: center; width: 2.35rem; height: 2.35rem; padding-inline-start: .13rem; border-radius: 50%; background: var(--accent); color: var(--bg); }
+.record-cover:hover .play-overlay { background: #e0ffb4; }
+.record-info { padding: .1rem .1rem .2rem; min-width: 0; }
+.record-type { display: flex; flex-wrap: wrap; gap: .45rem; color: var(--accent); font-size: .82rem; margin-bottom: .18rem; }
+.record-type span, .record-artist { color: var(--muted); }
+.record-artist { margin-top: .18rem; font-size: .9rem; }
+.record-title { padding: 0; border: 0; background: none; color: var(--text); text-align: start; font: inherit; font-weight: 700; }
+.record-title:hover { text-decoration: underline; }
+.record-actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: .35rem; }
+.record-actions .button { min-height: 2.35rem; min-width: 2.35rem; padding: .4rem; }
+.record-list { grid-template-columns: 1fr; }
+.record-list .record { grid-template-columns: 4rem minmax(0, 1fr) auto; }
+.record-list .record-cover { grid-column: auto; aspect-ratio: 1; }
+.record-list .play-overlay { width: 1.55rem; height: 1.55rem; font-size: .68rem; right: .25rem; bottom: .25rem; }
+.pagination { display: flex; align-items: center; justify-content: center; gap: .7rem; color: var(--muted); font-size: .9rem; }
+.feedback { align-items: start; justify-items: start; }
+@media (max-width: 850px) {
+  .hero-art { opacity: .45; }
+}
+@media (max-width: 480px) {
+  .catalog-hero { min-height: 13rem; }
+  .hero-art { opacity: .28; width: 80%; }
+  .recordings { grid-template-columns: 1fr; }
+  .catalog-top { align-items: stretch; }
+  .catalog { margin-top: 1.25rem; }
+}

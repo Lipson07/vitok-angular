@@ -1,0 +1,187 @@
+<section class="stack playlists-page">
+  @if (loading()) {
+    <header class="section-heading">
+      <h1>Моя коллекция</h1>
+    </header>
+    <p class="panel" role="status">Загружаем плейлисты…</p>
+  } @else if (!canEdit()) {
+    <header class="section-heading">
+      <h1>Моя коллекция</h1>
+    </header>
+    <div class="panel stack">
+      <h2>Соберите свои плейлисты</h2>
+      <p class="muted">Войдите в аккаунт, чтобы сохранять подборки музыки и видео.</p>
+      <div class="row playlist-actions">
+        <a class="button primary" routerLink="/login" [queryParams]="signInParams()">Войти</a>
+        <a class="button" routerLink="/register" [queryParams]="signInParams()">Создать аккаунт</a>
+      </div>
+    </div>
+  } @else if (loadFailure()) {
+    <header class="section-heading">
+      <h1>Моя коллекция</h1>
+    </header>
+    <div class="panel stack">
+      <p class="playlist-error" role="alert">{{ loadFailure() }}</p>
+      <div class="row playlist-actions">
+        <button class="button" type="button" (click)="reload()">Попробовать снова</button>
+        @if (id()) {
+          <a class="button" routerLink="/playlists">К плейлистам</a>
+        }
+      </div>
+    </div>
+  } @else if (playlist(); as saved) {
+    <header class="section-heading stack">
+      <a class="playlist-back" routerLink="/playlists">Моя коллекция</a>
+      <h1>{{ saved.name }}</h1>
+    </header>
+
+    <section class="panel stack" aria-labelledby="playlist-details">
+      <h2 id="playlist-details">Редактирование плейлиста</h2>
+      <form class="stack" (ngSubmit)="save()">
+        <label class="field" for="playlist-title">
+          Название
+          <input id="playlist-title" name="playlistTitle" [ngModel]="name()"
+            (ngModelChange)="rename($event)" [disabled]="busy()" maxlength="80" required>
+        </label>
+
+        @if (conflict()) {
+          <div class="playlist-notice stack" role="status">
+            <p>Плейлист был изменён в другой вкладке. Ваши правки сохранены в черновике.</p>
+            <div class="row playlist-actions">
+              <button type="button" class="button" (click)="restoreSaved()" [disabled]="busy()">Открыть сохранённую версию</button>
+              <button type="button" class="button" (click)="keepDraft()" [disabled]="busy()">Продолжить с моим черновиком</button>
+            </div>
+          </div>
+        }
+
+        <div class="row playlist-actions">
+          <button class="button primary" type="submit"
+            [disabled]="busy() || !changed() || !name().trim() || conflict()">
+            {{ busy() && !confirmingDelete() ? 'Сохраняем…' : 'Сохранить' }}
+          </button>
+          <button class="button" type="button" [disabled]="!tracks().length"
+            (click)="player.play(tracks())">Воспроизвести</button>
+        </div>
+        @if (failure()) {
+          <p class="playlist-error" role="alert">{{ failure() }}</p>
+        }
+        @if (status()) {
+          <p class="muted" role="status">{{ status() }}</p>
+        }
+      </form>
+    </section>
+
+    <div class="playlist-editor-grid">
+      <section class="panel stack" aria-labelledby="playlist-recordings">
+        <h2 id="playlist-recordings">Состав плейлиста</h2>
+        @if (!tracks().length) {
+          <p class="muted">Добавьте музыку или видео из медиатеки.</p>
+        } @else {
+          <ol class="track-list">
+            @for (track of tracks(); track track.id; let index = $index; let last = $last) {
+              <li class="track-line">
+                <button type="button" class="track-title" [attr.aria-label]="'Воспроизвести: ' + track.title"
+                  (click)="player.play(tracks(), index)">
+                  <img class="media-thumb" [src]="track.cover" alt="">
+                  <span><strong>{{ track.title }}</strong><small class="muted">{{ track.artist }}</small></span>
+                </button>
+                <div class="row playlist-actions">
+                  <button class="button track-control" type="button" (click)="moveTrack(index, -1)"
+                    [disabled]="busy() || index === 0" [attr.aria-label]="'Выше: ' + track.title" title="Переместить выше">
+                    <span aria-hidden="true">↑</span>
+                  </button>
+                  <button class="button track-control" type="button" (click)="moveTrack(index, 1)"
+                    [disabled]="busy() || last" [attr.aria-label]="'Ниже: ' + track.title" title="Переместить ниже">
+                    <span aria-hidden="true">↓</span>
+                  </button>
+                  <button class="button track-control" type="button" (click)="removeTrack(track.id)"
+                    [disabled]="busy()" [attr.aria-label]="'Убрать: ' + track.title" title="Убрать из плейлиста">
+                    <span aria-hidden="true">×</span>
+                  </button>
+                </div>
+              </li>
+            }
+          </ol>
+        }
+      </section>
+      <section class="panel stack" aria-labelledby="library-recordings">
+        <h2 id="library-recordings">Добавить из медиатеки</h2>
+        @if (!available().length) {
+          <p class="muted">Все доступные записи уже в плейлисте.</p>
+        } @else {
+          <ul class="track-list">
+            @for (track of available(); track track.id) {
+              <li class="track-line">
+                <button class="track-title" type="button" [attr.aria-label]="'Воспроизвести: ' + track.title"
+                  (click)="player.play([track])">
+                  <img class="media-thumb" [src]="track.cover" alt="">
+                  <span><strong>{{ track.title }}</strong><small class="muted">{{ track.artist }}</small></span>
+                </button>
+                <button class="button" type="button" [disabled]="busy() || tracks().length >= 100"
+                  [attr.aria-label]="'Добавить: ' + track.title" (click)="addTrack(track)">Добавить</button>
+              </li>
+            }
+          </ul>
+        }
+      </section>
+    </div>
+
+    <section class="playlist-delete">
+      @if (confirmingDelete()) {
+        <div class="stack">
+          <p>Удалить плейлист «{{ saved.name }}»?</p>
+          <div class="row playlist-actions">
+            <button type="button" class="button playlist-error" (click)="delete()" [disabled]="busy()">
+              {{ busy() ? 'Удаляем…' : 'Подтвердить удаление' }}
+            </button>
+            <button type="button" class="button" (click)="confirmingDelete.set(false)" [disabled]="busy()">Отмена</button>
+          </div>
+        </div>
+      } @else {
+        <button type="button" class="button playlist-error" (click)="confirmingDelete.set(true)"
+          [disabled]="busy()">Удалить плейлист</button>
+      }
+    </section>
+  } @else {
+    <header class="section-heading">
+      <h1>Моя коллекция</h1>
+      @if (api.demo) {
+        <p class="muted">Плейлисты сохраняются в этом браузере.</p>
+      }
+    </header>
+    @if (pendingMedia()) {
+      <p class="panel playlist-notice" role="status">Выберите плейлист или создайте новый, чтобы добавить запись.</p>
+    }
+
+    <form class="panel create-playlist" (ngSubmit)="create()">
+      <label class="field" for="new-playlist">
+        Новый плейлист
+        <input id="new-playlist" name="newPlaylist" [ngModel]="newName()" (ngModelChange)="setNewName($event)"
+          [disabled]="busy()" placeholder="Например, для вечерней прогулки" maxlength="80" required>
+      </label>
+      <button class="button primary" type="submit" [disabled]="busy() || !newName().trim()">
+        {{ busy() ? 'Создаём…' : 'Создать плейлист' }}
+      </button>
+      @if (failure()) {
+        <p class="playlist-error" role="alert">{{ failure() }}</p>
+      }
+    </form>
+
+    @if (!items().length) {
+      <div class="panel stack">
+        <h2>Пока нет плейлистов</h2>
+        <p class="muted">Создайте первый, а затем добавьте любимые записи.</p>
+      </div>
+    } @else {
+      <div class="playlist-grid">
+        @for (item of items(); track item.id) {
+          <a class="panel playlist-card" [routerLink]="['/playlists', item.id]"
+            [queryParams]="{ add: pendingMedia() }">
+            <h2>{{ item.name }}</h2>
+            <p class="muted">Записей: {{ item.count }}</p>
+          </a>
+        }
+      </div>
+    }
+  }
+</section>

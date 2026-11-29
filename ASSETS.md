@@ -1,21 +1,18 @@
-# Демо-ассеты
+# Авторы и лицензии медиатеки
 
-В проект включены только собственная векторная графика и синтетические демонстрационные записи, подготовленные для этого учебного проекта. Здесь нет песен сторонних исполнителей, записей людей, обложек сервисов или пользовательских загрузок.
+| Запись | Автор и источник | Лицензия и изменения |
+| --- | --- | --- |
+| Гимнопедия № 1 · 3:07 | Эрик Сати, аранжировка и исполнение Kevin MacLeod (incompetech.com). [Запись на Wikimedia Commons](https://commons.wikimedia.org/wiki/File:Gymnopedie_No._1_(ISRC_USUAN1100787).mp3). | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Полная запись перекодирована в MP3 160 кбит/с. |
+| Гимнопедия № 3 · 2:25 | Эрик Сати, аранжировка и исполнение Kevin MacLeod (incompetech.com). [Страница записи у автора](https://incompetech.com/music/royalty-free/index.html?isrc=USUAN1100785). | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Полная запись перекодирована в MP3 160 кбит/с. |
+| Big Buck Bunny · 0:30 | © 2008 Blender Foundation, www.bigbuckbunny.org. [Источник фрагмента](https://github.com/bower-media-samples/big-buck-bunny-1080p-60fps-30s). | [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/). Первые 30 секунд фильма перекодированы в MP4 H.264 854 × 480, 30 кадр/с, со стереозвуком AAC. Обложка обрезана из кадра фрагмента. |
 
-- public/art/mark.svg — геометрический знак Витка.
-- public/art/signal.svg, wave.svg, field.svg — оригинальные геометрические обложки на SVG, без внешних изображений и шрифтов.
-- public/media/tone-a.mp3 и tone-b.mp3 — синтезированные звуковые этюды14 и18секунд, не коммерческие музыкальные записи.
-- public/media/field.mp4 — синтетический тестовый видеоряд8секунд с цветными геометрическими полями, без съёмки людей.
+Знак «Витка» и геометрические обложки аудио подготовлены для проекта. Готовые записи хранятся в `public/media` и воспроизводятся без подключения к внешним сервисам. Атрибуция также доступна по ссылке «Авторы и лицензии» в каталоге.
 
-Ассеты входят в комплект, поэтому воспроизведение работает из чистого клона без FFmpeg и без сетевых сервисов. Названия студии и записей демонстрационные.
+## Контрольные суммы SHA-256
 
-## SHA256
-| Файл | SHA256 |
-|---|---|
-| art/mark.svg | 9b4a46b979c5b5eb8c255ff9c30215858a43f96cb1e45e77265d21c6e785faae |
-| art/signal.svg | 01e64d2fe2d48d5d018c7ae9f54ece93bec2bce88ff1954e746dce760ac5c248 |
-| art/wave.svg | ed6db170b4dd3d476b067276d24d52ac9d43023bacc78abad29cbac5472360d3 |
-| art/field.svg | 34793024f62876316dea8d46d6b2c8141c285628aa9ec845cdc6d9c167eaeb78 |
-| media/tone-a.mp3 | d330b2fecbbb7ca9a535204601bb08cf40ee519195ad5e2202eca305959c6a88 |
-| media/tone-b.mp3 | 8562a64af00eb9c92333f47c6e813a2819aff48501524dbc91faa17ad3cbacc7 |
-| media/field.mp4 | 42bb39cfab3d5a4b86de39879fc4a97595262348ea5e1a0a42c0c8def459b6e5 |
+| Файл в `public` | SHA-256 |
+| --- | --- |
+| `media/gymnopedie-1.mp3` | `e890f7f08968192c82fa49a64e17510f7176fd569682ade82fa5eb727088154d` |
+| `media/gymnopedie-3.mp3` | `d219bd66e5da10bbd4d4f4f4216e61dc6b7b572d1e08d7e10d26693f1e73233b` |
+| `media/big-buck-bunny.mp4` | `5275aeb0f554539588a9bb75535eb52ae7623b0e6c71cbadb6cc65eeda362ad4` |
+| `art/bunny.jpg` | `4208f006b452b0246f82a72810682239dfbdb71399f75d38f6191dafe3f7e5f2` |
