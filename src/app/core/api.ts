@@ -53,7 +53,7 @@ const mediaItem = (item: MediaRow): MediaItem => ({
   ...item,
   url: item.url.replace(/^\//, ''),
   artist: item.artist === 'Volna Lab' ? 'Студия Виток' : item.artist,
-  cover: `art/${covers[item.id] ?? 'mark.svg'}`,
+  cover: `art/${covers[item.id] ?? 'vitok.svg'}`,
 });
 
 const fold = (value: string) => value.normalize('NFC').toLowerCase().replaceAll('ё', 'е');
