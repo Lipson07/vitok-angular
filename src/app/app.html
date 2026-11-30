@@ -31,7 +31,7 @@
       </a>
       <div class="topbar-links">
         @if (api.demo) {
-          <a class="button subtle" routerLink="/credits">Авторы и лицензии</a>
+          <a class="button subtle" routerLink="/login" [queryParams]="{ return: router.url }">Аккаунт</a>
         } @else if (api.user(); as user) {
           <a class="button subtle identity" routerLink="/login" [title]="user.email">{{ user.email }}</a>
         } @else {

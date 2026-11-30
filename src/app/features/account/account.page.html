@@ -2,11 +2,12 @@
   <div class="panel account-panel stack">
     @if (api.demo) {
       <header class="section-heading">
-        <h1>Публичная демоверсия</h1>
-        <p class="muted">Здесь медиатека и плейлисты доступны без аккаунта. Подборки сохраняются в этом браузере.</p>
+        <h1>Аккаунт</h1>
+        <p class="muted">Вход и регистрация доступны в полной версии с сервером Node.js. На GitHub Pages плейлисты сохраняются в этом браузере.</p>
       </header>
       <div class="row account-links">
-        <a class="button primary" routerLink="/playlists">Моя коллекция</a>
+        <a class="button primary" href="https://github.com/Lipson07/vitok-angular/blob/main/docs/Запуск.md">Инструкция запуска</a>
+        <a class="button" routerLink="/playlists">Моя коллекция</a>
         <a class="button" [routerLink]="returnUrl()">Назад</a>
       </div>
     } @else if (!api.ready()) {
