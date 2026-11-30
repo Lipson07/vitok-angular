@@ -21,6 +21,9 @@
       <input #searchInput id="catalog-search" type="search" maxlength="100" autocomplete="off" placeholder="Поиск по медиатеке" [value]="q()" />
       <button class="button" type="submit">Найти</button>
     </form>
+    @if (!pending() && !error() && items().length) {
+      <button class="button" type="button" (click)="play(0)">{{ lastPage() > 1 ? 'Включить страницу' : 'Включить всё' }}</button>
+    }
   </div>
 
   <div class="catalog-controls">

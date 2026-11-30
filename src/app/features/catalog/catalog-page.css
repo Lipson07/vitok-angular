@@ -4,21 +4,22 @@
   overflow: hidden;
   display: grid;
   align-items: center;
-  min-height: 16.5rem;
-  padding: clamp(1rem, 4vw, 2.6rem);
+  min-height: 15rem;
+  padding: clamp(1rem, 3vw, 1.8rem) clamp(1rem, 4vw, 2.6rem);
   border: 1px solid #3d513d;
   border-radius: 1.1rem;
   background: linear-gradient(105deg, #1d2c20 8%, #263b27 66%, #1c2c22);
 }
 .hero-content { max-width: 31rem; position: relative; z-index: 1; }
-.hero-content h1 { font-size: clamp(2.4rem, 6vw, 4.65rem); }
+.hero-content h1 { font-size: clamp(2.2rem, 6vw, 4.15rem); }
 .hero-content p:not(.hero-label) { color: #d3e2d0; line-height: 1.5; margin: .75rem 0 1.2rem; }
 .hero-label { font-size: .92rem; color: var(--accent); font-weight: 650; margin-bottom: .55rem; }
 .hero-art { position: absolute; width: min(56%, 33rem); right: -1rem; top: 50%; transform: translateY(-45%) rotate(-12deg); opacity: .82; mask-image: radial-gradient(ellipse, black 20%, transparent 70%); z-index: 0; }
 .catalog-heading { padding-top: .65rem; }
 .catalog { display: grid; gap: .85rem; margin-top: 1.65rem; }
 .catalog-top, .catalog-controls, .catalog-options { display: flex; gap: .55rem; align-items: center; flex-wrap: wrap; }
-.catalog-top, .catalog-controls { justify-content: space-between; }
+.catalog-top > h2 { margin-inline-end: auto; }
+.catalog-controls { justify-content: space-between; }
 .catalog-controls { min-height: 2.75rem; }
 .catalog-search { display: flex; align-items: center; gap: .4rem; position: relative; width: min(100%, 23rem); }
 .catalog-search > svg { position: absolute; left: .7rem; width: 1.25rem; height: 1.25rem; fill: none; stroke: var(--muted); stroke-width: 1.8; stroke-linecap: round; pointer-events: none; }
@@ -49,13 +50,18 @@
 .record-list .play-overlay { width: 1.55rem; height: 1.55rem; font-size: .68rem; right: .25rem; bottom: .25rem; }
 .pagination { display: flex; align-items: center; justify-content: center; gap: .7rem; color: var(--muted); font-size: .9rem; }
 .feedback { align-items: start; justify-items: start; }
+@media (min-width: 1070px) {
+  .recordings:not(.record-list) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
 @media (max-width: 850px) {
   .hero-art { opacity: .45; }
 }
 @media (max-width: 480px) {
-  .catalog-hero { min-height: 13rem; }
+  .catalog-hero { min-height: 0; }
   .hero-art { opacity: .28; width: 80%; }
   .recordings { grid-template-columns: 1fr; }
   .catalog-top { align-items: stretch; }
   .catalog { margin-top: 1.25rem; }
+  .catalog-top .catalog-search { order: 2; width: 100%; }
+  .recordings:not(.record-list) .record-cover { aspect-ratio: 2.65 / 1; }
 }

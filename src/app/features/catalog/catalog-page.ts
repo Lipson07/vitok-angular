@@ -18,7 +18,7 @@ export class CatalogPage {
   private readonly player = inject(PlayerService);
   private readonly destroyRef = inject(DestroyRef);
   private request = 0;
-  private readonly pageSize = 2;
+  private readonly pageSize = 12;
   readonly section: CatalogQuery['kind'] = this.route.snapshot.data['kind'] ?? 'all';
   readonly q = signal('');
   readonly kind = signal<CatalogQuery['kind']>(this.section);

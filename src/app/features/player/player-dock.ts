@@ -54,6 +54,7 @@ export class PlayerDock {
   protected closeQueue(): void {
     this.queueOpen.set(false);
     this.queueToggle().nativeElement.focus();
+    requestAnimationFrame(() => this.reposition());
   }
 
   protected toggleVideoMode(): void {
@@ -149,7 +150,7 @@ export class PlayerDock {
   }
 
   private canMove(): boolean {
-    return this.player.videoMode() === 'mini' && window.innerWidth > 700 && !document.fullscreenElement;
+    return this.player.videoMode() === 'mini' && !this.queueOpen() && window.innerWidth > 700 && !document.fullscreenElement;
   }
 
   private place(position: Position): void {
