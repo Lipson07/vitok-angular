@@ -1,8 +1,8 @@
-/node_modules/
-/.angular/
-/dist/
-/data/
-/public/catalog.json
+node_modules/
+.angular/
+dist/
+data/
+/code/public/catalog.json
 *.sqlite
 *.sqlite-shm
 *.sqlite-wal
