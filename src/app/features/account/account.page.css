@@ -4,23 +4,80 @@
 
 .account-page {
   display: grid;
-  justify-items: center;
-  padding-block: clamp(1.5rem, 8vh, 6rem);
+  min-height: 100dvh;
+  place-items: center;
+  padding: clamp(1rem, 4vw, 2rem);
+  background: radial-gradient(ellipse at 50% 12%, #202e22, var(--bg) 62%);
 }
 
 .account-panel {
-  width: min(100%, 31rem);
-  padding: clamp(1.25rem, 5vw, 2rem);
+  width: min(100%, 27rem);
+  gap: 1.25rem;
+  padding: clamp(1.2rem, 4vw, 2rem);
+  border-color: #3a4b3b;
+  border-radius: 1.1rem;
+  box-shadow: 0 1.15rem 3.25rem #080c09a6;
   overflow-wrap: anywhere;
 }
+
+.account-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: .55rem;
+  width: fit-content;
+  color: var(--text);
+  text-decoration: none;
+  font-size: 1.25rem;
+  font-weight: 800;
+  letter-spacing: -.0625em;
+}
+
+.account-brand img {
+  box-sizing: content-box;
+  padding: .35rem;
+  border: 1px solid #3b5034;
+  border-radius: .65rem;
+  background: #243624;
+}
+
+.account-brand > span > span { color: var(--accent); }
 
 .account-panel h1,
 .account-panel p {
   margin: 0;
 }
 
-.account-panel h1 {
-  margin-block-end: 0.4rem;
+.section-heading {
+  gap: .45rem;
+  margin: 0;
+}
+
+.section-heading h1 {
+  font-size: clamp(1.8rem, 5vw, 2.25rem);
+  line-height: 1.13;
+  letter-spacing: -.04em;
+}
+
+.section-heading p { line-height: 1.48; }
+
+.account-form { gap: .95rem; }
+.account-form label { font-size: .9rem; font-weight: 650; }
+.account-form input:not([type='checkbox']) { width: 100%; min-height: 2.85rem; }
+.account-form > .primary { min-height: 2.85rem; }
+.account-form .muted, .account-error { font-size: .9rem; }
+
+.account-footer {
+  padding-top: 1rem;
+  border-top: 1px solid var(--line);
+  text-align: center;
+  color: var(--muted);
+  font-size: .92rem;
+}
+
+.account-footer p a {
+  margin-inline-start: .2rem;
+  color: var(--text);
+  font-weight: 650;
 }
 
 .account-links {
@@ -31,6 +88,8 @@
   text-decoration: underline;
   text-underline-offset: 0.18em;
 }
+
+.account-links a:not(.button):hover { color: var(--accent); }
 
 .password-row {
   display: flex;
@@ -44,9 +103,14 @@
 }
 
 .reveal-password {
-  flex: none;
+  flex: 0 0 5.85rem;
 }
 
 .account-error {
   color: var(--danger, #e06e76);
+}
+
+@media (max-width: 430px) {
+  .account-panel { gap: 1rem; }
+  .account-footer { padding-top: .75rem; }
 }

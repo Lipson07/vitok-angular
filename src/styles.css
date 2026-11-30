@@ -90,6 +90,9 @@ select {
 .site-nav a.active { background: #263a26; border-color: #364d35; color: var(--accent); }
 .site-nav svg, .icon-button svg { width: 1.17rem; height: 1.17rem; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; flex-shrink: 0; }
 .workspace { width: min(100%, 89rem); margin-inline: auto; padding: .9rem clamp(1rem, 3.2vw, 3.25rem) calc(var(--player-height) + 1.75rem); }
+.shell.auth-shell { display: block; }
+.auth-shell > .workspace { width: 100%; padding: 0; }
+vitok-player[hidden] { display: none; }
 .topbar { display: flex; justify-content: flex-end; align-items: center; min-height: 3.1rem; margin-bottom: .85rem; }
 .topbar-links { display: flex; justify-content: flex-end; min-width: 0; }
 .identity { max-width: min(14rem, 46vw); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; align-content: center; }

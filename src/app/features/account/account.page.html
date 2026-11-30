@@ -1,5 +1,9 @@
 <section class="account-page">
   <div class="panel account-panel stack">
+    <a class="account-brand" routerLink="/" aria-label="Виток, главная">
+      <img src="art/vitok.svg" alt="" width="26" height="26" />
+      <span>виток<span>.</span></span>
+    </a>
     @if (api.demo) {
       <header class="section-heading">
         <h1>Аккаунт</h1>
@@ -33,7 +37,7 @@
           {{ registration() ? 'Сохраняйте музыку и видео в своей коллекции.' : 'Войдите, чтобы открыть сохранённые плейлисты.' }}
         </p>
       </header>
-      <form class="stack" [formGroup]="form" (ngSubmit)="submit(emailInput, passwordInput)" novalidate>
+      <form class="stack account-form" [formGroup]="form" (ngSubmit)="submit(emailInput, passwordInput)" novalidate>
         <div class="field">
           <label for="auth-email">Email</label>
           <input #emailInput id="auth-email" type="email" inputmode="email" autocomplete="email"
@@ -74,7 +78,7 @@
           }
         </button>
       </form>
-      <div class="stack account-links">
+      <div class="stack account-links account-footer">
         <p>
           {{ registration() ? 'Уже есть аккаунт?' : 'Первый раз в Витке?' }}
           <a [routerLink]="registration() ? '/login' : '/register'" [queryParams]="{ return: returnPath() }">
